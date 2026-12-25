@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Art check</title>
+<style>body{margin:0;background:#cfe0ea;font:14px sans-serif}#g{display:flex;flex-wrap:wrap;gap:6px;padding:6px}figure{margin:0;background:linear-gradient(#e9f3f8,#b7cbd8);border-radius:8px;text-align:center}svg{display:block}</style>
+<div id="g"></div>
+<script src="../js/hands.js"></script><script src="../js/cast.js"></script><script src="../js/backgrounds.js"></script>
+<script>
+const q=new URLSearchParams(location.search),g=document.getElementById('g'),w=+(q.get('w')||230);
+const add=(id,o,l,vb)=>{g.insertAdjacentHTML('beforeend',`<figure><svg width="${w}" viewBox="${vb||'0 0 600 1000'}">${Cast.svg(id,o)}</svg>${l}</figure>`)};
+const m=q.get('m')||'main';
+if(m==='main'){['mia','colton','colin','alyssa'].forEach(i=>add(i,{expr:'smile'},i))}
+if(m==='all'){Object.keys(Cast.CAST).forEach(i=>add(i,{expr:q.get('e')||'smile'},i))}
+if(m==='fits'){['mia','colton','colin','alyssa'].forEach(i=>Object.keys(Cast.CAST[i].outfits).forEach(f=>add(i,{expr:'happy',outfit:f},i+' '+f)))}
+if(m==='expr'){Object.keys(Cast.EXPR).forEach(e=>add(q.get('c')||'colin',{expr:e},e,'150 20 300 340'))}
+if(m==='signs'){const c=(q.get('c')||'mia');Object.keys(Hands.SIGNS).forEach(s=>add(c,{expr:'smile',sign:s,ms:(+(q.get('t')||.1))*Hands.SIGNS[s].d},s,'40 40 520 640'))}
+if(m==='poses'){Object.keys(Hands.POSES).forEach(s=>add(q.get('c')||'colin',{expr:'smile',pose:s},s))}
+if(m==='bg'){['classroom','classroom.party','dining','bathroom','stacks','cactus','quad.day','quad.dusk','quad.night','lights','cafe','court','river','stage','studio','jet','station','dorm','party','senate','moon','chapel','pink'].forEach(b=>g.insertAdjacentHTML('beforeend',`<figure style="width:${w}px"><div style="height:${w*.5625}px">${Backgrounds.svg(b).replace('<svg','<svg width="100%" height="100%"')}</div>${b}</figure>`))}
+if(m==='hands'){for(const v of ['palm','back'])Object.keys(Hands.SHAPES).forEach(s=>g.insertAdjacentHTML('beforeend',`<figure><svg width="110" viewBox="-80 -130 160 160">${Hands.handSVG(s,v,Cast.CAST.colin.skin)}</svg>${s} ${v}</figure>`))}
+</script>
